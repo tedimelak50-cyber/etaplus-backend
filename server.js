@@ -9,8 +9,8 @@ app.use(cors());
 app.use(express.json({ limit: '10mb' }));
 
 mongoose.connect(process.env.MONGODB_URI)
-  .then(() => console.log('MongoDB Connected'))
-  .catch(err => console.error('MongoDB Error:', err));
+  .then(() => console.log('✅ MongoDB Connected'))
+  .catch(err => console.error('❌ MongoDB Error:', err));
 
 const raffleSchema = new mongoose.Schema({
   title: String, description: String, image: String, price: Number,
@@ -27,6 +27,10 @@ const transactionSchema = new mongoose.Schema({
   ticketNumbers: [String], createdAt: { type: Date, default: Date.now }
 });
 const Transaction = mongoose.model('Transaction', transactionSchema);
+
+app.get('/', (req, res) => {
+  res.json({ message: 'EtaPlus Backend is running!' });
+});
 
 app.get('/api/raffles', async (req, res) => {
   res.json(await Raffle.find());
@@ -98,5 +102,5 @@ app.get('/api/init', async (req, res) => {
   res.json({ message: 'Initialized' });
 });
 
-const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => console.log(`🚀 Server running on port ${PORT}`));
